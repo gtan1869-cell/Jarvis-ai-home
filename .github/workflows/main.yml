@@ -4,7 +4,8 @@ name: Jarvis apk
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
@@ -27,6 +28,7 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+        working-directory: .
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -37,7 +39,7 @@ jobs:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
 
       - name: Build APK
-        run: npx cap sync android
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
